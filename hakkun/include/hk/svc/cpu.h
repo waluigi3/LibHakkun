@@ -6,9 +6,7 @@ namespace hk::svc {
 
 #ifdef __aarch64__
     inline hk_alwaysinline u64 getSystemTickFrequency() {
-        volatile u64 freq;
-        asm volatile("mrs %x0, cntfrq_el0" : "=r"(freq));
-        return freq;
+        return 19200000;
     }
     inline hk_alwaysinline u64 getSystemTick() {
         volatile u64 tick;
@@ -46,9 +44,7 @@ namespace hk::svc {
     }
 #else
     inline hk_alwaysinline u64 getSystemTickFrequency() {
-        volatile u32 freq;
-        asm volatile("mrc p15, 0, %0, cr14, c0, 0" : "=r"(freq));
-        return freq;
+        return 19200000;
     }
     inline hk_alwaysinline u64 getSystemTick() {
         volatile u64 tick;
